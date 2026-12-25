@@ -127,7 +127,7 @@ function order(q, b, u) {
 function editor(a, init, onrun) {
   const ta = h('textarea', { 'aria-label': 'Your code', rows: 8, spellcheck: 'false', autocapitalize: 'off', autocomplete: 'off', autocorrect: 'off', wrap: 'off', 'data-gramm': 'false' }), gut = h('pre', { class: 'gut', 'aria-hidden': 'true' });
   ta.value = a.code != null ? a.code : init;
-  const size = () => { const n = Math.max(8, ta.value.split('\n').length); ta.rows = n; gut.textContent = Array.from({ length: n }, (_, i) => i + 1).join('\n'); };
+  const size = () => { const n = Math.max(8, ta.value.split('\n').length); ta.rows = n + 1; ta.scrollTop = 0; gut.textContent = Array.from({ length: n }, (_, i) => i + 1).join('\n'); };
   let mine = false;
   const changed = () => { const c = cleanCode(ta.value); if (c !== ta.value) { const at = cleanCode(ta.value.slice(0, ta.selectionStart)).length; ta.value = c; ta.setSelectionRange(at, at); } a.code = ta.value; size(); save(); };
   const ins = (t, back = 0) => { ta.focus(); let ok = false; mine = true; try { ok = document.execCommand('insertText', false, t); } catch (e) {} mine = false; if (!ok) ta.setRangeText(t, ta.selectionStart, ta.selectionEnd, 'end'); if (back) { const x = ta.selectionStart - back; ta.setSelectionRange(x, x); } changed(); };

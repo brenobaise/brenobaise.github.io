@@ -69,7 +69,7 @@ code{font-family:var(--mono);font-size:.92em;font-variant-ligatures:none}
 .tests li{display:grid;grid-template-columns:1.5em minmax(0,1fr)}.tests li::before{content:"✓";color:var(--ok);font-weight:700}.tests li.no::before{content:"✗";color:var(--err)}.tests code{overflow-wrap:anywhere}
 .hint{border-left:4px solid var(--blue);padding:2px 0 2px 14px;white-space:pre-line}
 /* order */
-.pick{display:grid;gap:7px}.pick button{text-align:left;min-height:46px;padding:9px 13px;border:1.5px solid var(--line);border-radius:9px;background:var(--card);font:.92rem/1.4 var(--mono);font-variant-ligatures:none}
+.pick{display:grid;gap:7px}.pick button{text-align:left;white-space:pre-wrap;min-height:46px;padding:9px 13px;border:1.5px solid var(--line);border-radius:9px;background:var(--card);font:.92rem/1.4 var(--mono);font-variant-ligatures:none}
 .slot{min-height:46px;border:1.5px dashed var(--line);border-radius:9px;display:grid;align-items:center;padding:0 13px;color:var(--mut)}
 /* result */
 .verdict{border-bottom:1px solid var(--line);padding-bottom:22px}
@@ -86,3 +86,5 @@ ol.steps{margin:0;padding-left:1.35em;display:grid;gap:9px}ol.steps li::marker{c
 details summary{cursor:pointer;color:var(--blue);padding:8px 0;min-height:42px}details[open]>summary{margin-bottom:6px}
 .rev{border-top:1px solid var(--line);padding:16px 0}
 @media(prefers-reduced-motion:no-preference){.rail i,.bar i{transition:width .35s ease}}
+ul{padding-left:1.25em;margin:0}ul li+li{margin-top:6px}.topics,.tests{padding-left:0}.topics li+li{margin-top:0}
+@media(max-width:480px){.code{font-size:.82rem}.pick code{font-size:.84rem}}
